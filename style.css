@@ -91,7 +91,6 @@ h1 span {
   width: 82%;
   height: 84%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.03);
   border-radius: 3px;
   z-index: 2;
 }
