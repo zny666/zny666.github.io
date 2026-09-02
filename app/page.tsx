@@ -15,8 +15,8 @@ const copy = {
     publication: "02 / SELECTED PUBLICATION", forthcoming: "ICICS 2026 · CCF-C · FORTHCOMING",
     signature: "Signature", encapsulation: "Encapsulation", cores: "AIE cores",
     experience: "03 / EXPERIENCE", experienceLead: "Working at the intersection of cryptographic research and systems engineering.",
-    projects: "04 / SELECTED PROJECTS", projectsLead: "Representative research, open-source, and engineering work.",
-    honors: "05 / HONORS & SKILLS", honorsLead: "Competitions, open-source contributions, and technical capabilities.",
+    projects: "04 / PROJECTS", projectsLead: "Research, open-source, systems, and interdisciplinary projects from my résumé.",
+    honors: "05 / HONORS & AWARDS", honorsLead: "Competition awards, open-source recognition, university honors, and scholarships.",
     connect: "LET'S CONNECT", footer: "Building secure,\nefficient systems.", resume: "Résumé available on request.", top: "Back to top ↑",
   },
   zh: {
@@ -28,8 +28,8 @@ const copy = {
     publication: "02 / 代表论文", forthcoming: "ICICS 2026 · CCF-C · 即将发表",
     signature: "签名性能", encapsulation: "封装性能", cores: "AIE 核心",
     experience: "03 / 实习经历", experienceLead: "密码学研究与系统工程之间的交叉实践。",
-    projects: "04 / 代表项目", projectsLead: "代表性研究、开源与工程项目。",
-    honors: "05 / 荣誉与技能", honorsLead: "竞赛、开源贡献与技术能力。",
+    projects: "04 / 项目经历", projectsLead: "简历中的科研、开源、系统与跨学科项目。",
+    honors: "05 / 荣誉与奖项", honorsLead: "竞赛奖项、开源荣誉、校级荣誉与奖学金。",
     connect: "保持联系", footer: "构建安全、\n高效的系统。", resume: "简历可按需提供。", top: "回到顶部 ↑",
   },
 };
@@ -47,19 +47,29 @@ const experience: Array<{ period: string; org: Localized; role: Localized; note:
   { period: "2023.06 — 2023.09", org: { en: "360 Digital Security Group", zh: "奇虎 360 数字安全集团" }, role: { en: "Security Researcher Intern", zh: "安全研究员实习生" }, note: { en: "Researched Bluetooth covert channels, protocol analysis, and fuzzing, reproducing attack scenarios against in-vehicle Bluetooth HFP.", zh: "研究蓝牙隐藏信道、协议分析与 Fuzzing，复现车载蓝牙 HFP 攻击场景。" }, tags: ["Bluetooth", "Fuzzing", "Security"] },
 ];
 
-const projects: Array<{ n: string; title: Localized; subtitle: string; metric: string; metricNote: Localized; text: Localized; accent: string }> = [
-  { n: "01", title: { en: "Post-Quantum Cryptography on Versal AI", zh: "Versal AI 上的后量子密码加速" }, subtitle: "PS–PL–AIE Co-design", metric: "2.87×", metricNote: { en: "signature speedup", zh: "签名性能提升" }, text: { en: "Offloaded NTT to AI Engine arrays and mapped SHA-3 to programmable logic, overlapping data transfer and computation through task-level pipelining.", zh: "将 NTT 卸载至 AI Engine 阵列、SHA-3 映射至 PL，并通过任务级流水线重叠传输与计算。" }, accent: "lime" },
-  { n: "02", title: { en: "High-Performance Cryptography on RISC-V", zh: "新一代密码算法的 RISC-V 实现" }, subtitle: "ML-DSA · SHA-3 · RVV", metric: "5×+", metricNote: { en: "performance gain", zh: "运行效率提升" }, text: { en: "Applied instruction interleaving and vector extensions for assembly-level optimization; awarded First Prize in the National Cryptography Technology Competition.", zh: "利用指令交叉与向量扩展进行汇编级优化，获第八届全国密码技术竞赛全国一等奖。" }, accent: "dark" },
-  { n: "03", title: { en: "openHiTLS × KAE Acceleration", zh: "openHiTLS × KAE 硬件加速" }, subtitle: "Open source contribution", metric: "8.3K+", metricNote: { en: "lines contributed", zh: "贡献代码行数" }, text: { en: "Wrapped the Kunpeng 920 KAE engine behind a standard provider interface and completed framework fixes, adaptation, and module testing.", zh: "将鲲鹏 920 KAE 引擎封装为标准 provider 接口，完成框架修复、适配与模块测试。" }, accent: "paper" },
-  { n: "04", title: { en: "Unified FPGA Framework for Lattice Crypto", zh: "统一 FPGA 格密码加速框架" }, subtitle: "FrodoKEM · SCloud+", metric: "10×", metricNote: { en: "vs. software", zh: "相较软件实现" }, text: { en: "Developed configurable operators and pipelined microarchitectures for unstructured lattice schemes, combining acceleration with randomized side-channel protection.", zh: "提取无结构格密码共性算子，通过可配置微架构、任务级流水线和随机化计算实现加速与侧信道防护。" }, accent: "paper" },
+const projects: Array<{ period: string; title: Localized; role: Localized; text: Localized; tech: string }> = [
+  { period: "2025.09 — 2026.05", title: { en: "Post-Quantum Cryptographic Algorithm Design and Optimization", zh: "后量子密码算法设计与优化实现" }, role: { en: "Team Member", zh: "项目成员" }, text: { en: "Participated in the process and parameter design of MLWR-based KEM and DSA schemes for China's post-quantum cryptography call; implemented the reference C code and AVX2 optimization on x86.", zh: "参与设计基于 MLWR 的 KEM 与 DSA 算法流程和参数，面向中国后量子密码征集完成 C 标准代码与 x86 AVX2 优化实现。" }, tech: "MLWR · KEM · DSA · AVX2" },
+  { period: "2025.07 — 2025.09", title: { en: "RVV Acceleration for AES, SM4, and SCloud+", zh: "基于 RVV 加速 AES、SM4 与 SCloud+" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Vectorized critical paths with RISC-V Vector: AES reached roughly 20× the pure-C implementation, and SCloud+ reached about 2× OpenSSL. The code was contributed to openHiTLS.", zh: "利用 RISC-V Vector 将关键路径重构为向量并行原语；AES 较纯 C 实现提升约 20 倍，SCloud+ 较 OpenSSL 提升约 2 倍，代码已贡献至 openHiTLS。" }, tech: "RVV · AES · SM4 · SCloud+" },
+  { period: "2024.05 — 2025.05", title: { en: "KAE Hardware Acceleration for openHiTLS", zh: "国产开源密码套件 openHiTLS 支持 KAE 硬件加速" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Designed a provider-based interface for the Kunpeng 920 KAE engine, fixed framework issues, and completed module testing, contributing more than 8,300 lines of code.", zh: "设计 provider 方案，将鲲鹏 920 的 KAE 硬件加速引擎封装为标准接口；修复框架问题并完成模块测试，累计贡献代码超过 8300 行。" }, tech: "openHiTLS · KAE · Kunpeng 920" },
+  { period: "2024.06 — 2024.09", title: { en: "Reproducible Builds for Confidential-Computing Components", zh: "机密计算关键组件支持可重复构建" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Used Docker to make binaries and images for CDH, Attestation Agent, and other OpenAnolis components reproducible; recorded build metadata with SBOM and contributed about 1,000 lines of code.", zh: "面向 OpenAnolis 社区，基于 Docker 实现 CDH、Attestation Agent 等组件的二进制与镜像可重复构建，并以 SBOM 记录构建信息，贡献代码约 1000 行。" }, tech: "OpenAnolis · Docker · SBOM" },
+  { period: "2023.04 — 2024.04", title: { en: "High-Performance Implementation of Next-Generation Cryptography on RISC-V", zh: "新一代密码算法的 RISC-V 高性能实现" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Optimized ML-DSA and SHA-3 at assembly level using instruction interleaving and vector instructions, improving performance by more than 5× and winning national First Prize.", zh: "利用指令交叉与矢量指令对 ML-DSA 和 SHA-3 进行汇编级优化，运行效率提升 5 倍以上，并获全国密码技术竞赛一等奖。" }, tech: "RISC-V · ML-DSA · SHA-3" },
+  { period: "2023.04 — 2023.06", title: { en: "License Plate Detection with Semantic Segmentation", zh: "基于语义分割与特征提取的车牌检测系统" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Trained a DeepLab model in PyTorch, combined semantic segmentation with edge-based extraction and geometric correction, and achieved over 99% recognition accuracy on a small dataset.", zh: "基于 PyTorch 训练 DeepLab 模型，结合语义分割、边缘提取与畸变校正完成车牌定位和分类，在小样本数据集上实现 99% 以上识别正确率。" }, tech: "PyTorch · DeepLab · Computer Vision" },
+  { period: "2022.03 — 2022.08", title: { en: "Remote Wireless Side-Channel Analysis for Bluetooth Devices", zh: "针对蓝牙设备的远程无线侧信道分析系统" }, role: { en: "Core Contributor", zh: "核心成员" }, text: { en: "Recovered AES keys byte by byte from electromagnetic side-channel leakage and improved real-world stability with frequency-specific relay amplification; awarded national First Prize.", zh: "利用设备电磁辐射等侧信道泄露逐字节恢复 AES 密钥，并通过特定频段中继放大提升真实环境稳定性，获全国大学生信息安全竞赛一等奖。" }, tech: "Side Channel · Bluetooth · AES" },
+  { period: "2022.03", title: { en: "Time-Series Quantitative Trading Prediction System", zh: "基于时间序列分析的量化交易预测系统" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Built a hybrid LSTM-ARIMA model for Bitcoin and gold price prediction, designed a fee-aware trading strategy, and completed sensitivity analysis; received an MCM Meritorious Winner award.", zh: "构建 LSTM 与 ARIMA 混合模型预测比特币和黄金价格，设计包含手续费约束的动态交易策略并完成敏感性分析，获 MCM Meritorious Winner。" }, tech: "LSTM · ARIMA · Quantitative Modeling" },
 ];
 
 const honors: Array<{ year: string; title: Localized }> = [
-  { year: "2025", title: { en: "openHiTLS Outstanding Open-Source Contributor", zh: "openHiTLS 密码开源社区优秀贡献者" } },
-  { year: "2023", title: { en: "First Prize, National Cryptography Technology Competition", zh: "第八届全国密码技术竞赛全国一等奖" } },
-  { year: "2022", title: { en: "First Prize, National College Student Information Security Competition", zh: "全国大学生信息安全竞赛作品赛全国一等奖" } },
-  { year: "2022", title: { en: "MCM Meritorious Winner", zh: "MCM Meritorious Winner" } },
+  { year: "2025", title: { en: "openHiTLS Outstanding Contributor (also awarded in 2024)", zh: "openHiTLS 密码开源社区优秀贡献者（2024、2025）" } },
+  { year: "2025", title: { en: "National Second Prize, Open-Source Security Reward Program", zh: "开源安全奖励计划全国二等奖" } },
   { year: "2024", title: { en: "Outstanding Graduate, Shanghai Jiao Tong University", zh: "上海交通大学优秀毕业生" } },
+  { year: "2023", title: { en: "National First Prize, 8th Cryptography Technology Competition", zh: "第八届全国密码技术竞赛全国一等奖" } },
+  { year: "2023", title: { en: "SJTU Class-B Scholarship", zh: "上海交通大学校级 B 等奖学金" } },
+  { year: "2022", title: { en: "National First Prize, College Student Information Security Competition", zh: "全国大学生信息安全竞赛作品赛全国一等奖" } },
+  { year: "2022", title: { en: "MCM Meritorious Winner", zh: "美国大学生数学建模竞赛 MCM Meritorious Winner" } },
+  { year: "2022", title: { en: "Shao Qiu Scholarship", zh: "绍裘奖学金" } },
+  { year: "2021–22", title: { en: "Shanghai First and Second Prizes, National College Mathematical Modeling Competition", zh: "全国大学生数学建模竞赛上海市一等奖、二等奖" } },
+  { year: "2021", title: { en: "Shanghai Second Prize, National College Student Mathematics Competition", zh: "全国大学生数学竞赛上海市二等奖" } },
+  { year: "2021–22", title: { en: "SJTU Class-C Scholarships", zh: "上海交通大学校级 C 等奖学金" } },
 ];
 
 export default function Home() {
@@ -83,9 +93,9 @@ export default function Home() {
 
       <section className="experience shell section" id="experience"><div className="sectionTop"><div className="sectionLabel">{t.experience}</div><p>{t.experienceLead}</p></div><div className="timeline">{experience.map(item => <article key={item.period + item.org.en}><time>{item.period}</time><div><h3>{item.org[lang]}</h3><h4>{item.role[lang]}</h4><p>{item.note[lang]}</p><div className="tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></article>)}</div></section>
 
-      <section className="projects section" id="projects"><div className="shell sectionTop"><div className="sectionLabel">{t.projects}</div><p>{t.projectsLead}</p></div><div className="shell projectGrid">{projects.map(project => <article className={project.accent} key={project.n}><div className="projectNum">{project.n}</div><div className="projectBody"><p className="projectSubtitle">{project.subtitle}</p><h3>{project.title[lang]}</h3><p>{project.text[lang]}</p></div><div className="metric"><b>{project.metric}</b><span>{project.metricNote[lang]}</span></div></article>)}</div></section>
+      <section className="projects shell section" id="projects"><div className="sectionTop"><div className="sectionLabel">{t.projects}</div><p>{t.projectsLead}</p></div><div className="projectList">{projects.map(project => <article key={project.period + project.title.en}><time>{project.period}</time><div><div className="projectHeading"><h3>{project.title[lang]}</h3><span>{project.role[lang]}</span></div><p>{project.text[lang]}</p><p className="projectMeta">{project.tech}</p></div></article>)}</div></section>
 
-      <section className="awards shell section"><div className="sectionTop"><div className="sectionLabel">{t.honors}</div><p>{t.honorsLead}</p></div><div className="awardGrid"><div className="awardList">{honors.map(item => <p key={item.year + item.title.en}><b>{item.year}</b><span>{item.title[lang]}</span></p>)}</div><div className="skillCloud">{["C / C++", "Python", "Verilog", "RISC-V ASM", "Vivado", "FPGA", "OpenJDK", "AVX2", "Embedded Systems", "Side-channel Security"].map(skill => <span key={skill}>{skill}</span>)}</div></div></section>
+      <section className="awards shell section"><div className="sectionTop"><div className="sectionLabel">{t.honors}</div><p>{t.honorsLead}</p></div><div className="awardList">{honors.map(item => <p key={item.year + item.title.en}><b>{item.year}</b><span>{item.title[lang]}</span></p>)}</div><p className="skillsLine"><b>Skills</b><span>C / C++ · Python · Verilog · RISC-V Assembly · Vivado · FPGA · Embedded Systems · CET-6 570</span></p></section>
 
       <footer><div className="shell footerGrid"><div><p className="eyebrow">{t.connect}</p><h2>{t.footer.split("\n").map((line, i) => <span key={line}>{line}{i === 0 && <br />}</span>)}</h2></div><div className="footerLinks"><a href="mailto:zny666@sjtu.edu.cn">zny666@sjtu.edu.cn ↗</a><a href="https://github.com/zny666" target="_blank" rel="noreferrer">github.com/zny666 ↗</a><p>{t.resume}</p></div></div><div className="shell copyright"><span>© 2026 Ningyue Zhang</span><a href="#top">{t.top}</a></div></footer>
     </main>
