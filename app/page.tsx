@@ -12,8 +12,13 @@ const copy = {
     heroAlt: "Exploring efficient cryptographic implementations across FPGA, RISC-V, and heterogeneous systems.",
     explore: "Explore my work", status: "OPEN TO RESEARCH COLLABORATION",
     researchLead: "From algorithms to architecture, building cryptographic computing that is efficient and secure in real systems.",
-    publication: "02 / SELECTED PUBLICATION", forthcoming: "ICICS 2026 · CCF-C · FORTHCOMING",
+    publication: "02 / SELECTED PUBLICATIONS", forthcoming: "ICICS 2026 · CCF-C · FORTHCOMING",
     signature: "Signature", encapsulation: "Encapsulation", cores: "AIE cores",
+    manuscript: "RESEARCH MANUSCRIPT · 2026",
+    unifiedTitle: "A Unified FPGA Acceleration Architecture for Unstructured-Lattice KEMs",
+    unifiedAuthors: "N. Zhang et al. · FrodoKEM & Scloud+ · Core developer",
+    unifiedSummary: "A crypto-agile architecture that decomposes both KEMs into reusable matrix expansion, matrix multiplication, and sampling primitives, with a shared Keccak/XOF engine and parameterized MAC array. It also evaluates the 12-channel versus 8-channel area–time trade-off for Scloud+-256 and implements first-tier side-channel countermeasures.",
+    fullKem: "Full KEM speedup", scaOverhead: "SCA area overhead", parameterSets: "parameter sets",
     experience: "03 / EXPERIENCE", experienceLead: "Working at the intersection of cryptographic research and systems engineering.",
     projects: "04 / PROJECTS", projectsLead: "Research, open-source, systems, and interdisciplinary projects from my résumé.",
     honors: "05 / HONORS & AWARDS", honorsLead: "Competition awards, open-source recognition, university honors, and scholarships.",
@@ -27,6 +32,11 @@ const copy = {
     researchLead: "从算法到架构，在真实系统中实现高效、安全的密码计算。",
     publication: "02 / 代表论文", forthcoming: "ICICS 2026 · CCF-C · 即将发表",
     signature: "签名性能", encapsulation: "封装性能", cores: "AIE 核心",
+    manuscript: "研究论文 · 2026",
+    unifiedTitle: "面向无结构格密码算法的统一 FPGA 加速架构",
+    unifiedAuthors: "张宁岳 等 · FrodoKEM 与 Scloud+ · 核心开发者",
+    unifiedSummary: "将两类 KEM 分解为可复用的矩阵扩展、矩阵乘法与采样原语，构建共享 Keccak/XOF 引擎和参数化 MAC 阵列；针对 Scloud+-256 评估 12 通道扩展与 8 通道复用的面积—周期折中，并实现第一档侧信道防护。",
+    fullKem: "完整 KEM 加速", scaOverhead: "侧信道防护面积开销", parameterSets: "套参数",
     experience: "03 / 实习经历", experienceLead: "密码学研究与系统工程之间的交叉实践。",
     projects: "04 / 项目经历", projectsLead: "简历中的科研、开源、系统与跨学科项目。",
     honors: "05 / 荣誉与奖项", honorsLead: "竞赛奖项、开源荣誉、校级荣誉与奖学金。",
@@ -87,7 +97,7 @@ export default function Home() {
 
       <section className="focus shell section" id="research"><div className="sectionTop"><div className="sectionLabel">01 / RESEARCH FOCUS</div><p>{t.researchLead}</p></div><div className="focusGrid">{research.map((item, index) => <article key={item.tags}><b>0{index + 1}</b><h2>{item.title[lang]}</h2><p>{item.text[lang]}</p><span>{item.tags}</span></article>)}</div></section>
 
-      <section className="publication shell section" id="publication"><div className="sectionTop"><div className="sectionLabel">{t.publication}</div></div><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.forthcoming}</p><h2>A Holistic PS–PL–AIE Co-Design Methodology for Post-Quantum Cryptography on Versal AI Platforms</h2><p className="authors"><strong>N. Zhang</strong> et al. · The 28th International Conference on Information and Communications Security · Fukui, Japan</p><div className="pubStats"><span><b>2.87×</b> {t.signature}</span><span><b>2.27×</b> {t.encapsulation}</span><span><b>4</b> {t.cores}</span></div></div></article></section>
+      <section className="publication shell section" id="publication"><div className="sectionTop"><div className="sectionLabel">{t.publication}</div></div><div className="publicationList"><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.forthcoming}</p><h2>A Holistic PS–PL–AIE Co-Design Methodology for Post-Quantum Cryptography on Versal AI Platforms</h2><p className="authors"><strong>N. Zhang</strong> et al. · The 28th International Conference on Information and Communications Security · Fukui, Japan</p><div className="pubStats"><span><b>2.87×</b> {t.signature}</span><span><b>2.27×</b> {t.encapsulation}</span><span><b>4</b> {t.cores}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.manuscript}</p><h2>{t.unifiedTitle}</h2><p className="authors">{t.unifiedAuthors}</p><p className="pubSummary">{t.unifiedSummary}</p><div className="pubStats"><span><b>7.6×–32.3×</b> {t.fullKem}</span><span><b>&lt;2%</b> {t.scaOverhead}</span><span><b>6</b> {t.parameterSets}</span></div></div></article></div></section>
 
       <section className="experience shell section" id="experience"><div className="sectionTop"><div className="sectionLabel">{t.experience}</div><p>{t.experienceLead}</p></div><div className="timeline">{experience.map(item => <article key={item.period + item.org.en}><time>{item.period}</time><div><h3>{item.org[lang]}</h3><h4>{item.role[lang]}</h4><p>{item.note[lang]}</p><div className="tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></article>)}</div></section>
 
