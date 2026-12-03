@@ -156,7 +156,7 @@ h1 span {
 .projectMeta { margin: 12px 0 0; color: var(--accent); font: 700 9px/1.3 Arial; letter-spacing: .06em; }
 .contributionGrid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 40px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .contributionGrid article { min-width: 0; padding: 28px 26px 30px; border-left: 1px solid var(--line); }
-.contributionGrid article:first-child { grid-column: span 2; background: var(--accent-soft); }
+.contributionGrid article:first-child { background: var(--accent-soft); }
 .contributionGrid article:last-child { border-right: 1px solid var(--line); }
 .contributionGrid h3 { margin: 0; font: 700 18px/1.2 Arial; letter-spacing: -.018em; }
 .contributionMetric { display: flex; align-items: baseline; gap: 10px; margin: 30px 0 17px; }
