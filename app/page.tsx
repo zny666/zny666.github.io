@@ -19,11 +19,11 @@ const copy = {
     unifiedAuthors: "N. Zhang et al. · FrodoKEM & Scloud+ · Core developer",
     unifiedSummary: "A crypto-agile architecture that decomposes both KEMs into reusable matrix expansion, matrix multiplication, and sampling primitives, with a shared Keccak/XOF engine and parameterized MAC array. It also evaluates the 12-channel versus 8-channel area–time trade-off for Scloud+-256 and implements first-tier side-channel countermeasures.",
     fullKem: "Full KEM speedup", scaOverhead: "SCA area overhead", parameterSets: "parameter sets",
-    paper3Type: "DAC · UNDER REVIEW",
-    paper3Title: "A RISC-V Instruction Set Extension for Multivariate Cryptography",
+    paper3Type: "DAC 2027 · UNDER REVIEW",
+    paper3Title: "Xmpk: A Cross-Scheme RISC-V Extension for Multivariate Post-Quantum Signatures",
     paper3Authors: "N. Zhang et al. · Core developer",
-    paper3Summary: "Custom finite-field multiplication, matrix operation, and matrix-rearrangement instructions implemented and optimized on the open-source CVA6 core, accelerating five multivariate cryptographic algorithms.",
-    algorithms: "algorithms", peakSpeedup: "peak speedup", processor: "processor",
+    paper3Summary: "The first cross-scheme RISC-V extension for multivariate signatures. Its 37 operations combine packed GF(16), GF(256), and GF(127^ℓ) arithmetic, stateful row reuse, and autonomous QGEMM, MQEVAL, SOLVEQ, LINXFM, and EXTGEMM engines through CV-X-IF. Evaluated on 64-bit CVA6 across MAYO, MQOM, QR-UOV, SNOVA, and UOV, Xmpk reaches up to 180× matrix-kernel, 77.9× solve, and 10.93× API speedup. The Artix-7 coprocessor uses 13,392 LUTs, 8,021 FFs, four BRAM36 blocks, and eight DSPs at 80.93 MHz.",
+    operations: "operations", matrixSpeedup: "matrix speedup", apiSpeedup: "API speedup",
     experience: "03 / EXPERIENCE", experienceLead: "Working at the intersection of cryptographic research and systems engineering.",
     projects: "04 / PROJECTS", projectsLead: "Research, open-source, systems, and interdisciplinary projects from my résumé.",
     openSource: "05 / OPEN SOURCE CONTRIBUTIONS", openSourceLead: "Sustained contributions to cryptographic libraries, virtual machines, and systems software.",
@@ -43,11 +43,11 @@ const copy = {
     unifiedAuthors: "张宁岳 等 · FrodoKEM 与 Scloud+ · 核心开发者",
     unifiedSummary: "将两类 KEM 分解为可复用的矩阵扩展、矩阵乘法与采样原语，构建共享 Keccak/XOF 引擎和参数化 MAC 阵列；针对 Scloud+-256 评估 12 通道扩展与 8 通道复用的面积—周期折中，并实现第一档侧信道防护。",
     fullKem: "完整 KEM 加速", scaOverhead: "侧信道防护面积开销", parameterSets: "套参数",
-    paper3Type: "DAC · 在投",
-    paper3Title: "面向多变量密码学的 RISC-V 扩展指令集",
+    paper3Type: "DAC 2027 · 在投",
+    paper3Title: "Xmpk：面向多变量后量子签名的跨方案 RISC-V 扩展",
     paper3Authors: "张宁岳 等 · 核心开发者",
-    paper3Summary: "面向多变量密码算法热点设计有限域乘法、矩阵运算与矩阵重排指令，在开源 RISC-V 核 CVA6 上完成 RTL 实现与优化，对五种多变量密码算法均取得性能收益。",
-    algorithms: "种算法", peakSpeedup: "最高加速", processor: "处理器",
+    paper3Summary: "首个面向多变量签名跨方案联合加速的 RISC-V 扩展。37 条操作通过 CV-X-IF 统一组织 GF(16)、GF(256)、GF(127^ℓ) 打包运算、行状态复用，以及 QGEMM、MQEVAL、SOLVEQ、LINXFM、EXTGEMM 自主引擎。在 64 位 CVA6 上覆盖 MAYO、MQOM、QR-UOV、SNOVA、UOV，矩阵 Kernel、求解和 API 最高分别加速 180×、77.9×、10.93×。Artix-7 协处理器使用 13,392 LUT、8,021 FF、4 个 BRAM36 和 8 个 DSP，频率达到 80.93 MHz。",
+    operations: "条操作", matrixSpeedup: "矩阵加速", apiSpeedup: "API 加速",
     experience: "03 / 实习经历", experienceLead: "密码学研究与系统工程之间的交叉实践。",
     projects: "04 / 项目经历", projectsLead: "简历中的科研、开源、系统与跨学科项目。",
     openSource: "05 / 开源贡献", openSourceLead: "持续参与密码库、虚拟机与系统软件社区贡献。",
@@ -116,7 +116,7 @@ export default function Home() {
 
       <section className="focus shell section" id="research"><div className="sectionTop"><div className="sectionLabel">{t.research}</div><p>{t.researchLead}</p></div><div className="focusGrid">{research.map((item, index) => <article key={item.tags}><b>0{index + 1}</b><h2>{item.title[lang]}</h2><p>{item.text[lang]}</p><span>{item.tags}</span></article>)}</div></section>
 
-      <section className="publication shell section" id="publication"><div className="sectionTop"><div className="sectionLabel">{t.publication}</div></div><div className="publicationList"><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.forthcoming}</p><h2>A Holistic PS–PL–AIE Co-Design Methodology for Post-Quantum Cryptography on Versal AI Platforms</h2><p className="authors"><strong>N. Zhang</strong> et al. · The 28th International Conference on Information and Communications Security · Fukui, Japan</p><div className="pubStats"><span><b>3.78×</b> {t.signature}</span><span><b>2.32×</b> {t.encapsulation}</span><span><b>4</b> {t.cores}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.manuscript}</p><h2>{t.unifiedTitle}</h2><p className="authors">{t.unifiedAuthors}</p><p className="pubSummary">{t.unifiedSummary}</p><div className="pubStats"><span><b>≈40×</b> {t.fullKem}</span><span><b>&lt;2%</b> {t.scaOverhead}</span><span><b>6</b> {t.parameterSets}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.paper3Type}</p><h2>{t.paper3Title}</h2><p className="authors">{t.paper3Authors}</p><p className="pubSummary">{t.paper3Summary}</p><div className="pubStats"><span><b>5</b> {t.algorithms}</span><span><b>10×</b> {t.peakSpeedup}</span><span><b>CVA6</b> {t.processor}</span></div></div></article></div></section>
+      <section className="publication shell section" id="publication"><div className="sectionTop"><div className="sectionLabel">{t.publication}</div></div><div className="publicationList"><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.forthcoming}</p><h2>A Holistic PS–PL–AIE Co-Design Methodology for Post-Quantum Cryptography on Versal AI Platforms</h2><p className="authors"><strong>N. Zhang</strong> et al. · The 28th International Conference on Information and Communications Security · Fukui, Japan</p><div className="pubStats"><span><b>3.78×</b> {t.signature}</span><span><b>2.32×</b> {t.encapsulation}</span><span><b>4</b> {t.cores}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.manuscript}</p><h2>{t.unifiedTitle}</h2><p className="authors">{t.unifiedAuthors}</p><p className="pubSummary">{t.unifiedSummary}</p><div className="pubStats"><span><b>≈40×</b> {t.fullKem}</span><span><b>&lt;2%</b> {t.scaOverhead}</span><span><b>6</b> {t.parameterSets}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.paper3Type}</p><h2>{t.paper3Title}</h2><p className="authors">{t.paper3Authors}</p><p className="pubSummary">{t.paper3Summary}</p><div className="pubStats"><span><b>37</b> {t.operations}</span><span><b>180×</b> {t.matrixSpeedup}</span><span><b>10.93×</b> {t.apiSpeedup}</span></div></div></article></div></section>
 
       <section className="experience shell section" id="experience"><div className="sectionTop"><div className="sectionLabel">{t.experience}</div><p>{t.experienceLead}</p></div><div className="timeline">{experience.map(item => <article key={item.period + item.org.en}><time>{item.period}</time><div><h3>{item.org[lang]}</h3><h4>{item.role[lang]}</h4><p>{item.note[lang]}</p><div className="tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></article>)}</div></section>
 
