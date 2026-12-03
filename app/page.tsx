@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 type Lang = "en" | "zh";
 type Localized = { en: string; zh: string };
@@ -131,7 +131,7 @@ export default function Home() {
 
       <section className="projects shell section" id="projects"><div className="sectionTop"><div className="sectionLabel">{t.projects}</div><p>{t.projectsLead}</p></div><div className="projectList">{projects.map(project => <article key={project.period + project.title.en}><time>{project.period}</time><div><div className="projectHeading"><h3>{project.title[lang]}</h3><span>{project.role[lang]}</span></div><p>{project.text[lang]}</p><p className="projectMeta">{project.tech}</p></div></article>)}</div></section>
 
-      <section className="contributions shell section" id="open-source"><div className="sectionTop"><div className="sectionLabel">{t.openSource}</div><p>{t.openSourceLead}</p></div><p className="contributionGroupLabel">{t.communityContributions}</p><div className="contributionGrid">{contributions.map(item => <article className={item.facts ? "featuredContribution" : undefined} key={item.community}>{item.facts ? <div className="featuredContributionHeading"><p>{t.independentProject}</p><h3><a href={item.url} target="_blank" rel="noreferrer">{item.community} ↗</a></h3></div> : <h3>{item.community}</h3>}{item.facts ? <div className="contributionFacts">{item.facts.map(fact => <p className="contributionFact" key={fact.metric}><strong>{fact.metric}</strong><span>{fact.label[lang]}</span></p>)}</div> : <p className="contributionMetric"><strong>{item.metric}</strong><span>{item.label?.[lang]}</span></p>}<p className="contributionText">{item.text[lang]}</p></article>)}</div></section>
+      <section className="contributions shell section" id="open-source"><div className="sectionTop"><div className="sectionLabel">{t.openSource}</div><p>{t.openSourceLead}</p></div><p className="contributionGroupLabel">{t.communityContributions}</p><div className="contributionGrid">{contributions.map(item => item.facts ? <Fragment key={item.community}><p className="personalProjectLabel">{t.independentProject}</p><article className="featuredContribution"><h3><a href={item.url} target="_blank" rel="noreferrer">{item.community} ↗</a></h3><div className="contributionFacts">{item.facts.map(fact => <p className="contributionFact" key={fact.metric}><strong>{fact.metric}</strong><span>{fact.label[lang]}</span></p>)}</div><p className="contributionText">{item.text[lang]}</p></article></Fragment> : <article key={item.community}><h3>{item.community}</h3><p className="contributionMetric"><strong>{item.metric}</strong><span>{item.label?.[lang]}</span></p><p className="contributionText">{item.text[lang]}</p></article>)}</div></section>
 
       <section className="awards shell section"><div className="sectionTop"><div className="sectionLabel">{t.honors}</div><p>{t.honorsLead}</p></div><div className="awardList">{honors.map(item => <p key={item.year + item.title.en}><b>{item.year}</b><span>{item.title[lang]}</span></p>)}</div><p className="skillsLine"><b>Skills</b><span>C / C++ · Python · Verilog · RISC-V Assembly · Vivado · FPGA · Embedded Systems · CET-6 570</span></p></section>
 
