@@ -14,11 +14,11 @@ const copy = {
     research: "01 / RESEARCH FOCUS", researchLead: "From algorithms to architecture, building cryptographic computing that is efficient and secure in real systems.",
     publication: "02 / SELECTED PUBLICATIONS", forthcoming: "ICICS 2026 · CCF-C · PUBLISHED",
     signature: "Signature", encapsulation: "Encapsulation", cores: "AIE cores",
-    manuscript: "RESEARCH MANUSCRIPT · 2026",
-    unifiedTitle: "A Unified FPGA Acceleration Architecture for Unstructured-Lattice KEMs",
+    manuscript: "JOURNAL OF CRYPTOLOGIC RESEARCH · MANUSCRIPT",
+    unifiedTitle: "A Unified FPGA Matrix and Sampling Architecture for Unstructured LWE Key Encapsulation",
     unifiedAuthors: "N. Zhang et al. · FrodoKEM & Scloud+ · Core developer",
-    unifiedSummary: "A crypto-agile architecture that decomposes both KEMs into reusable matrix expansion, matrix multiplication, and sampling primitives, with a shared Keccak/XOF engine and parameterized MAC array. It also evaluates the 12-channel versus 8-channel area–time trade-off for Scloud+-256 and implements first-tier side-channel countermeasures.",
-    fullKem: "Full KEM speedup", scaOverhead: "SCA area overhead", parameterSets: "parameter sets",
+    unifiedSummary: "A unified complete-flow FPGA engine for FrodoKEM and Scloud+ across nine algorithm and public-matrix-expansion configurations. A shared 8×8 multiply–accumulate array and parameterized scheduling support left/right multiplication, variable matrix dimensions, and different access layouts; order-preserving CDT, centered-binomial, and fixed-weight ternary samplers share stream infrastructure with one Keccak core. Row caching, tagged partial-sum merging, secret reconstruction, and stage-aware interfaces overlap matrix generation, computation, hashing, and transfers. On Artix-7 XC7A200T, the AXI-enabled AES configuration uses 46,919 LUTs, 32,020 FFs, 50 BRAM36-equivalent blocks, and no DSPs at 75.50 MHz. Complete Frodo-SHAKE PL flows take 3.777–14.704 ms, while Scloud+-256 takes 15.642 ms.",
+    configurations: "configurations", frodoLatency: "Frodo-SHAKE", dspCount: "DSPs",
     paper3Type: "DAC 2027 · UNDER REVIEW",
     paper3Title: "Xmpk: A Cross-Scheme RISC-V Extension for Multivariate Post-Quantum Signatures",
     paper3Authors: "N. Zhang et al. · Core developer",
@@ -38,11 +38,11 @@ const copy = {
     research: "01 / 研究方向", researchLead: "从算法到架构，在真实系统中实现高效、安全的密码计算。",
     publication: "02 / 代表论文", forthcoming: "ICICS 2026 · CCF-C · 已发表",
     signature: "签名性能", encapsulation: "封装性能", cores: "AIE 核心",
-    manuscript: "研究论文 · 2026",
-    unifiedTitle: "面向无结构格密码算法的统一 FPGA 加速架构",
+    manuscript: "《密码学报》· 初稿",
+    unifiedTitle: "面向非结构化 LWE 密钥封装的统一 FPGA 矩阵与采样架构",
     unifiedAuthors: "张宁岳 等 · FrodoKEM 与 Scloud+ · 核心开发者",
-    unifiedSummary: "将两类 KEM 分解为可复用的矩阵扩展、矩阵乘法与采样原语，构建共享 Keccak/XOF 引擎和参数化 MAC 阵列；针对 Scloud+-256 评估 12 通道扩展与 8 通道复用的面积—周期折中，并实现第一档侧信道防护。",
-    fullKem: "完整 KEM 加速", scaOverhead: "侧信道防护面积开销", parameterSets: "套参数",
+    unifiedSummary: "面向 FrodoKEM 与 Scloud+ 九种算法及公开矩阵扩展配置的统一完整流程 FPGA 引擎。共享 8×8 乘加阵列和参数化调度兼容左右乘、不同矩阵维度与访问布局；保序 CDT、中心二项和定重三元采样器与单 Keccak 核复用流基础设施。通过行缓存、带标签部分和归并、秘密重建和阶段感知接口，重叠矩阵生成、计算、杂凑与传输。在 Artix-7 XC7A200T 上，含 AXI 的 AES 配置使用 46,919 LUT、32,020 FF、50 个 BRAM36 等效块且不使用 DSP，频率为 75.50 MHz；Frodo-SHAKE 完整 PL 流程耗时为 3.777–14.704 ms，Scloud+-256 为 15.642 ms。",
+    configurations: "种配置", frodoLatency: "Frodo-SHAKE", dspCount: "个 DSP",
     paper3Type: "DAC 2027 · 在投",
     paper3Title: "Xmpk：面向多变量后量子签名的跨方案 RISC-V 扩展",
     paper3Authors: "张宁岳 等 · 核心开发者",
@@ -116,7 +116,7 @@ export default function Home() {
 
       <section className="focus shell section" id="research"><div className="sectionTop"><div className="sectionLabel">{t.research}</div><p>{t.researchLead}</p></div><div className="focusGrid">{research.map((item, index) => <article key={item.tags}><b>0{index + 1}</b><h2>{item.title[lang]}</h2><p>{item.text[lang]}</p><span>{item.tags}</span></article>)}</div></section>
 
-      <section className="publication shell section" id="publication"><div className="sectionTop"><div className="sectionLabel">{t.publication}</div></div><div className="publicationList"><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.forthcoming}</p><h2>A Holistic PS–PL–AIE Co-Design Methodology for Post-Quantum Cryptography on Versal AI Platforms</h2><p className="authors"><strong>N. Zhang</strong> et al. · The 28th International Conference on Information and Communications Security · Fukui, Japan</p><div className="pubStats"><span><b>3.78×</b> {t.signature}</span><span><b>2.32×</b> {t.encapsulation}</span><span><b>4</b> {t.cores}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.manuscript}</p><h2>{t.unifiedTitle}</h2><p className="authors">{t.unifiedAuthors}</p><p className="pubSummary">{t.unifiedSummary}</p><div className="pubStats"><span><b>≈40×</b> {t.fullKem}</span><span><b>&lt;2%</b> {t.scaOverhead}</span><span><b>6</b> {t.parameterSets}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.paper3Type}</p><h2>{t.paper3Title}</h2><p className="authors">{t.paper3Authors}</p><p className="pubSummary">{t.paper3Summary}</p><div className="pubStats"><span><b>37</b> {t.operations}</span><span><b>180×</b> {t.matrixSpeedup}</span><span><b>10.93×</b> {t.apiSpeedup}</span></div></div></article></div></section>
+      <section className="publication shell section" id="publication"><div className="sectionTop"><div className="sectionLabel">{t.publication}</div></div><div className="publicationList"><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.forthcoming}</p><h2>A Holistic PS–PL–AIE Co-Design Methodology for Post-Quantum Cryptography on Versal AI Platforms</h2><p className="authors"><strong>N. Zhang</strong> et al. · The 28th International Conference on Information and Communications Security · Fukui, Japan</p><div className="pubStats"><span><b>3.78×</b> {t.signature}</span><span><b>2.32×</b> {t.encapsulation}</span><span><b>4</b> {t.cores}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.manuscript}</p><h2>{t.unifiedTitle}</h2><p className="authors">{t.unifiedAuthors}</p><p className="pubSummary">{t.unifiedSummary}</p><div className="pubStats"><span><b>9</b> {t.configurations}</span><span><b>3.777–14.704 ms</b> {t.frodoLatency}</span><span><b>0</b> {t.dspCount}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.paper3Type}</p><h2>{t.paper3Title}</h2><p className="authors">{t.paper3Authors}</p><p className="pubSummary">{t.paper3Summary}</p><div className="pubStats"><span><b>37</b> {t.operations}</span><span><b>180×</b> {t.matrixSpeedup}</span><span><b>10.93×</b> {t.apiSpeedup}</span></div></div></article></div></section>
 
       <section className="experience shell section" id="experience"><div className="sectionTop"><div className="sectionLabel">{t.experience}</div><p>{t.experienceLead}</p></div><div className="timeline">{experience.map(item => <article key={item.period + item.org.en}><time>{item.period}</time><div><h3>{item.org[lang]}</h3><h4>{item.role[lang]}</h4><p>{item.note[lang]}</p><div className="tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></article>)}</div></section>
 
