@@ -12,13 +12,18 @@ const copy = {
     heroAlt: "Exploring efficient cryptographic implementations across FPGA, RISC-V, and heterogeneous systems.",
     explore: "Explore my work", status: "OPEN TO RESEARCH COLLABORATION",
     research: "01 / RESEARCH FOCUS", researchLead: "From algorithms to architecture, building cryptographic computing that is efficient and secure in real systems.",
-    publication: "02 / SELECTED PUBLICATIONS", forthcoming: "ICICS 2026 · CCF-C · FORTHCOMING",
+    publication: "02 / SELECTED PUBLICATIONS", forthcoming: "ICICS 2026 · CCF-C · PUBLISHED",
     signature: "Signature", encapsulation: "Encapsulation", cores: "AIE cores",
     manuscript: "RESEARCH MANUSCRIPT · 2026",
     unifiedTitle: "A Unified FPGA Acceleration Architecture for Unstructured-Lattice KEMs",
     unifiedAuthors: "N. Zhang et al. · FrodoKEM & Scloud+ · Core developer",
     unifiedSummary: "A crypto-agile architecture that decomposes both KEMs into reusable matrix expansion, matrix multiplication, and sampling primitives, with a shared Keccak/XOF engine and parameterized MAC array. It also evaluates the 12-channel versus 8-channel area–time trade-off for Scloud+-256 and implements first-tier side-channel countermeasures.",
     fullKem: "Full KEM speedup", scaOverhead: "SCA area overhead", parameterSets: "parameter sets",
+    paper3Type: "DAC · UNDER REVIEW",
+    paper3Title: "A RISC-V Instruction Set Extension for Multivariate Cryptography",
+    paper3Authors: "N. Zhang et al. · Core developer",
+    paper3Summary: "Custom finite-field multiplication, matrix operation, and matrix-rearrangement instructions implemented and optimized on the open-source CVA6 core, accelerating five multivariate cryptographic algorithms.",
+    algorithms: "algorithms", peakSpeedup: "peak speedup", processor: "processor",
     experience: "03 / EXPERIENCE", experienceLead: "Working at the intersection of cryptographic research and systems engineering.",
     projects: "04 / PROJECTS", projectsLead: "Research, open-source, systems, and interdisciplinary projects from my résumé.",
     openSource: "05 / OPEN SOURCE CONTRIBUTIONS", openSourceLead: "Sustained contributions to cryptographic libraries, virtual machines, and systems software.",
@@ -31,13 +36,18 @@ const copy = {
     heroAlt: "探索 FPGA、RISC-V 与异构系统上的高效密码算法实现。",
     explore: "了解我的研究", status: "期待科研合作",
     research: "01 / 研究方向", researchLead: "从算法到架构，在真实系统中实现高效、安全的密码计算。",
-    publication: "02 / 代表论文", forthcoming: "ICICS 2026 · CCF-C · 即将发表",
+    publication: "02 / 代表论文", forthcoming: "ICICS 2026 · CCF-C · 已发表",
     signature: "签名性能", encapsulation: "封装性能", cores: "AIE 核心",
     manuscript: "研究论文 · 2026",
     unifiedTitle: "面向无结构格密码算法的统一 FPGA 加速架构",
     unifiedAuthors: "张宁岳 等 · FrodoKEM 与 Scloud+ · 核心开发者",
     unifiedSummary: "将两类 KEM 分解为可复用的矩阵扩展、矩阵乘法与采样原语，构建共享 Keccak/XOF 引擎和参数化 MAC 阵列；针对 Scloud+-256 评估 12 通道扩展与 8 通道复用的面积—周期折中，并实现第一档侧信道防护。",
     fullKem: "完整 KEM 加速", scaOverhead: "侧信道防护面积开销", parameterSets: "套参数",
+    paper3Type: "DAC · 在投",
+    paper3Title: "面向多变量密码学的 RISC-V 扩展指令集",
+    paper3Authors: "张宁岳 等 · 核心开发者",
+    paper3Summary: "面向多变量密码算法热点设计有限域乘法、矩阵运算与矩阵重排指令，在开源 RISC-V 核 CVA6 上完成 RTL 实现与优化，对五种多变量密码算法均取得性能收益。",
+    algorithms: "种算法", peakSpeedup: "最高加速", processor: "处理器",
     experience: "03 / 实习经历", experienceLead: "密码学研究与系统工程之间的交叉实践。",
     projects: "04 / 项目经历", projectsLead: "简历中的科研、开源、系统与跨学科项目。",
     openSource: "05 / 开源贡献", openSourceLead: "持续参与密码库、虚拟机与系统软件社区贡献。",
@@ -53,6 +63,7 @@ const research: Array<{ title: Localized; text: Localized; tags: string }> = [
 ];
 
 const experience: Array<{ period: string; org: Localized; role: Localized; note: Localized; tags: string[] }> = [
+  { period: "2026.09 — PRESENT", org: { en: "ByteDance · Security & Risk", zh: "字节跳动 · 安全与风控" }, role: { en: "Confidential AI Computing R&D Intern", zh: "AI 机密计算研发实习生" }, note: { en: "Integrated reproducible builds into AICC and obfuscated-inference services; designed multi-node, multi-GPU RDMA encryption and optimized GPU cryptographic kernels.", zh: "为 AICC 与混淆推理服务集成可重复构建能力；参与多级多卡 RDMA 加密通信设计，并完成 GPU 加解密 Kernel 性能优化。" }, tags: ["AICC", "RDMA", "GPU Cryptography"] },
   { period: "2026.05 — 2026.09", org: { en: "Alibaba DAMO Academy", zh: "阿里巴巴 · 达摩院" }, role: { en: "Chip Systems Software Engineer Intern", zh: "芯片系统软件工程师实习生" }, note: { en: "Built a multi-agent performance optimization framework capable of running autonomously for 48+ hours; contributed RISC-V cryptographic optimizations to OpenJDK, improving SHA-3 by 1.3× and AES-GCM by 2×.", zh: "构建可持续运行 48+ 小时的多 Agent 性能优化框架；向 OpenJDK 贡献 RISC-V 密码学优化，SHA-3 提升 1.3×，AES-GCM 提升 2×。" }, tags: ["OpenJDK", "RISC-V", "AI Agent"] },
   { period: "2025.10 — 2026.01", org: { en: "Espressif Systems", zh: "乐鑫科技" }, role: { en: "Embedded Software Engineer Intern", zh: "嵌入式软件实习生" }, note: { en: "Contributed to router hardware flow-table design, driver development, and hardware-software integration for an in-house switch chip.", zh: "参与自研交换机芯片的路由器硬件流表设计、驱动开发与软硬件联调。" }, tags: ["Embedded", "Networking", "Driver"] },
   { period: "2025.04 — 2025.08", org: { en: "Huawei 2012 Laboratories", zh: "华为 · 2012 实验室" }, role: { en: "AI Engineer Intern", zh: "AI 工程师实习生" }, note: { en: "Designed FPGA acceleration modules for AES and SM4 in confidential-computing scenarios and explored heterogeneous acceleration for post-quantum cryptography.", zh: "面向机密计算设计 AES 与 SM4 FPGA 加速模块，并探索异构架构下的后量子密码加速方案。" }, tags: ["FPGA", "AES / SM4", "PQC"] },
@@ -62,16 +73,16 @@ const experience: Array<{ period: string; org: Localized; role: Localized; note:
 const projects: Array<{ period: string; title: Localized; role: Localized; text: Localized; tech: string }> = [
   { period: "2025.09 — 2026.05", title: { en: "Post-Quantum Cryptographic Algorithm Design and Optimization", zh: "后量子密码算法设计与优化实现" }, role: { en: "Team Member", zh: "项目成员" }, text: { en: "Participated in the process and parameter design of MLWR-based KEM and DSA schemes for China's post-quantum cryptography call; implemented the reference C code and AVX2 optimization on x86.", zh: "参与设计基于 MLWR 的 KEM 与 DSA 算法流程和参数，面向中国后量子密码征集完成 C 标准代码与 x86 AVX2 优化实现。" }, tech: "MLWR · KEM · DSA · AVX2" },
   { period: "2025.07 — 2025.09", title: { en: "RVV Acceleration for AES, SM4, and SCloud+", zh: "基于 RVV 加速 AES、SM4 与 SCloud+" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Vectorized critical paths with RISC-V Vector: AES reached roughly 20× the pure-C implementation, and SCloud+ reached about 2× OpenSSL. The code was contributed to openHiTLS.", zh: "利用 RISC-V Vector 将关键路径重构为向量并行原语；AES 较纯 C 实现提升约 20 倍，SCloud+ 较 OpenSSL 提升约 2 倍，代码已贡献至 openHiTLS。" }, tech: "RVV · AES · SM4 · SCloud+" },
-  { period: "2024.05 — 2025.05", title: { en: "KAE Hardware Acceleration for openHiTLS", zh: "国产开源密码套件 openHiTLS 支持 KAE 硬件加速" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Designed a provider-based interface for the Kunpeng 920 KAE engine, fixed framework issues, and completed module testing, contributing more than 8,300 lines of code.", zh: "设计 provider 方案，将鲲鹏 920 的 KAE 硬件加速引擎封装为标准接口；修复框架问题并完成模块测试，累计贡献代码超过 8300 行。" }, tech: "openHiTLS · KAE · Kunpeng 920" },
-  { period: "2024.06 — 2024.09", title: { en: "Reproducible Builds for Confidential-Computing Components", zh: "机密计算关键组件支持可重复构建" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Used Docker to make binaries and images for CDH, Attestation Agent, and other OpenAnolis components reproducible; recorded build metadata with SBOM and contributed about 600 lines of code.", zh: "面向 OpenAnolis 社区，基于 Docker 实现 CDH、Attestation Agent 等组件的二进制与镜像可重复构建，并以 SBOM 记录构建信息，贡献代码约 600 行。" }, tech: "OpenAnolis · Docker · SBOM" },
+  { period: "2024.05 — 2026.05", title: { en: "KAE and RISC-V Acceleration for openHiTLS", zh: "openHiTLS 支持 KAE 硬件加速与 RISC-V 加速" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Designed a provider interface for the Kunpeng 920 KAE engine and optimized AES, SM4, ECC, RSA, and SHA-3 on RISC-V, contributing more than 20,000 lines of code.", zh: "设计 provider 方案，将鲲鹏 920 KAE 引擎封装为标准接口，并完成 AES、SM4、ECC、RSA、SHA-3 的 RISC-V 优化，累计贡献代码超过 2 万行。" }, tech: "openHiTLS · KAE · RISC-V" },
+  { period: "2024.06 — 2024.09", title: { en: "Reproducible Builds for Confidential-Computing Components", zh: "机密计算关键组件支持可重复构建" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Used Docker to make binaries and images for CDH, Attestation Agent, and other OpenAnolis components reproducible; recorded build metadata with SBOM and contributed about 1,000 lines of code.", zh: "面向 OpenAnolis 社区，基于 Docker 实现 CDH、Attestation Agent 等组件的二进制与镜像可重复构建，并以 SBOM 记录构建信息，贡献代码约 1000 行。" }, tech: "OpenAnolis · Docker · SBOM" },
   { period: "2023.04 — 2024.04", title: { en: "High-Performance Implementation of Next-Generation Cryptography on RISC-V", zh: "新一代密码算法的 RISC-V 高性能实现" }, role: { en: "Project Lead", zh: "项目负责人" }, text: { en: "Optimized ML-DSA and SHA-3 at assembly level using instruction interleaving and vector instructions, improving performance by more than 5× and winning national First Prize.", zh: "利用指令交叉与矢量指令对 ML-DSA 和 SHA-3 进行汇编级优化，运行效率提升 5 倍以上，并获全国密码技术竞赛一等奖。" }, tech: "RISC-V · ML-DSA · SHA-3" },
   { period: "2022.03 — 2022.08", title: { en: "Remote Wireless Side-Channel Analysis for Bluetooth Devices", zh: "针对蓝牙设备的远程无线侧信道分析系统" }, role: { en: "Core Contributor", zh: "核心成员" }, text: { en: "Recovered AES keys byte by byte from electromagnetic side-channel leakage and improved real-world stability with frequency-specific relay amplification; awarded national First Prize.", zh: "利用设备电磁辐射等侧信道泄露逐字节恢复 AES 密钥，并通过特定频段中继放大提升真实环境稳定性，获全国大学生信息安全竞赛一等奖。" }, tech: "Side Channel · Bluetooth · AES" },
 ];
 
 const contributions: Array<{ community: string; metric: string; label: Localized; text: Localized }> = [
   { community: "openHiTLS", metric: "20,000+", label: { en: "lines changed", zh: "累计修改行数" }, text: { en: "Submitted patches spanning KAE hardware acceleration, RISC-V Vector optimizations, framework fixes, and module testing.", zh: "提交内容涵盖 KAE 硬件加速、RISC-V Vector 优化、框架修复与模块测试。" } },
-  { community: "OpenJDK", metric: "~500", label: { en: "lines contributed", zh: "提交代码行数" }, text: { en: "Contributed RISC-V cryptographic optimizations, including SHA-3 and AES-GCM implementations.", zh: "贡献 RISC-V 密码学优化，包括 SHA-3 与 AES-GCM 实现。" } },
-  { community: "OpenAnolis", metric: "~600", label: { en: "lines contributed", zh: "贡献代码行数" }, text: { en: "Contributed reproducible-build support for confidential-computing components and associated build metadata.", zh: "贡献机密计算组件的可重复构建支持与相关构建元数据。" } },
+  { community: "OpenJDK", metric: "2,700+", label: { en: "lines contributed", zh: "提交代码行数" }, text: { en: "Contributed RISC-V cryptographic optimizations across different VLEN configurations, including SHA-3 and AES-GCM.", zh: "面向不同 VLEN 配置贡献 RISC-V 密码学优化，包括 SHA-3 与 AES-GCM 实现。" } },
+  { community: "OpenAnolis", metric: "~1,000", label: { en: "lines contributed", zh: "贡献代码行数" }, text: { en: "Contributed reproducible-build support for confidential-computing components and associated build metadata.", zh: "贡献机密计算组件的可重复构建支持与相关构建元数据。" } },
 ];
 
 const honors: Array<{ year: string; title: Localized }> = [
@@ -105,7 +116,7 @@ export default function Home() {
 
       <section className="focus shell section" id="research"><div className="sectionTop"><div className="sectionLabel">{t.research}</div><p>{t.researchLead}</p></div><div className="focusGrid">{research.map((item, index) => <article key={item.tags}><b>0{index + 1}</b><h2>{item.title[lang]}</h2><p>{item.text[lang]}</p><span>{item.tags}</span></article>)}</div></section>
 
-      <section className="publication shell section" id="publication"><div className="sectionTop"><div className="sectionLabel">{t.publication}</div></div><div className="publicationList"><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.forthcoming}</p><h2>A Holistic PS–PL–AIE Co-Design Methodology for Post-Quantum Cryptography on Versal AI Platforms</h2><p className="authors"><strong>N. Zhang</strong> et al. · The 28th International Conference on Information and Communications Security · Fukui, Japan</p><div className="pubStats"><span><b>2.87×</b> {t.signature}</span><span><b>2.27×</b> {t.encapsulation}</span><span><b>4</b> {t.cores}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.manuscript}</p><h2>{t.unifiedTitle}</h2><p className="authors">{t.unifiedAuthors}</p><p className="pubSummary">{t.unifiedSummary}</p><div className="pubStats"><span><b>7.6×–32.3×</b> {t.fullKem}</span><span><b>&lt;2%</b> {t.scaOverhead}</span><span><b>6</b> {t.parameterSets}</span></div></div></article></div></section>
+      <section className="publication shell section" id="publication"><div className="sectionTop"><div className="sectionLabel">{t.publication}</div></div><div className="publicationList"><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.forthcoming}</p><h2>A Holistic PS–PL–AIE Co-Design Methodology for Post-Quantum Cryptography on Versal AI Platforms</h2><p className="authors"><strong>N. Zhang</strong> et al. · The 28th International Conference on Information and Communications Security · Fukui, Japan</p><div className="pubStats"><span><b>3.78×</b> {t.signature}</span><span><b>2.32×</b> {t.encapsulation}</span><span><b>4</b> {t.cores}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.manuscript}</p><h2>{t.unifiedTitle}</h2><p className="authors">{t.unifiedAuthors}</p><p className="pubSummary">{t.unifiedSummary}</p><div className="pubStats"><span><b>≈40×</b> {t.fullKem}</span><span><b>&lt;2%</b> {t.scaOverhead}</span><span><b>6</b> {t.parameterSets}</span></div></div></article><article className="pubEntry"><time className="pubYear">2026</time><div className="pubContent"><p className="pubType">{t.paper3Type}</p><h2>{t.paper3Title}</h2><p className="authors">{t.paper3Authors}</p><p className="pubSummary">{t.paper3Summary}</p><div className="pubStats"><span><b>5</b> {t.algorithms}</span><span><b>10×</b> {t.peakSpeedup}</span><span><b>CVA6</b> {t.processor}</span></div></div></article></div></section>
 
       <section className="experience shell section" id="experience"><div className="sectionTop"><div className="sectionLabel">{t.experience}</div><p>{t.experienceLead}</p></div><div className="timeline">{experience.map(item => <article key={item.period + item.org.en}><time>{item.period}</time><div><h3>{item.org[lang]}</h3><h4>{item.role[lang]}</h4><p>{item.note[lang]}</p><div className="tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></article>)}</div></section>
 
