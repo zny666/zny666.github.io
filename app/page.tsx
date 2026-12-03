@@ -26,8 +26,8 @@ const copy = {
     paper3Summary: "The first cross-scheme RISC-V extension for multivariate signatures. Its 37 operations combine packed GF(16), GF(256), and GF(127^ℓ) arithmetic, stateful row reuse, and autonomous QGEMM, MQEVAL, SOLVEQ, LINXFM, and EXTGEMM engines through CV-X-IF. Evaluated on 64-bit CVA6 across MAYO, MQOM, QR-UOV, SNOVA, and UOV, Xmpk reaches up to 180× matrix-kernel, 77.9× solve, and 10.93× API speedup. The Artix-7 coprocessor uses 13,392 LUTs, 8,021 FFs, four BRAM36 blocks, and eight DSPs at 80.93 MHz.",
     operations: "operations", matrixSpeedup: "matrix speedup", apiSpeedup: "API speedup",
     experience: "03 / EXPERIENCE", experienceLead: "Working at the intersection of cryptographic research and systems engineering.",
-    projects: "04 / PROJECTS", projectsLead: "Research, open-source, systems, and interdisciplinary projects from my résumé.",
-    openSource: "05 / OPEN SOURCE WORK", openSourceLead: "Community contributions alongside an independently created and maintained open-source project.",
+    projects: "05 / PROJECTS", projectsLead: "Research, open-source, systems, and interdisciplinary projects from my résumé.",
+    openSource: "04 / OPEN SOURCE WORK", openSourceLead: "Community contributions alongside an independently created and maintained open-source project.",
     communityContributions: "COMMUNITY CONTRIBUTIONS", independentProject: "INDEPENDENT OPEN-SOURCE PROJECT",
     honors: "06 / HONORS & AWARDS", honorsLead: "Competition awards, open-source recognition, university honors, and scholarships.",
     connect: "LET'S CONNECT", footer: "Building secure,\nefficient systems.", resume: "Résumé available on request.", top: "Back to top ↑",
@@ -52,8 +52,8 @@ const copy = {
     paper3Summary: "首个面向多变量签名跨方案联合加速的 RISC-V 扩展。37 条操作通过 CV-X-IF 统一组织 GF(16)、GF(256)、GF(127^ℓ) 打包运算、行状态复用，以及 QGEMM、MQEVAL、SOLVEQ、LINXFM、EXTGEMM 自主引擎。在 64 位 CVA6 上覆盖 MAYO、MQOM、QR-UOV、SNOVA、UOV，矩阵 Kernel、求解和 API 最高分别加速 180×、77.9×、10.93×。Artix-7 协处理器使用 13,392 LUT、8,021 FF、4 个 BRAM36 和 8 个 DSP，频率达到 80.93 MHz。",
     operations: "条操作", matrixSpeedup: "矩阵加速", apiSpeedup: "API 加速",
     experience: "03 / 实习经历", experienceLead: "密码学研究与系统工程之间的交叉实践。",
-    projects: "04 / 项目经历", projectsLead: "简历中的科研、开源、系统与跨学科项目。",
-    openSource: "05 / 开源工作", openSourceLead: "社区代码贡献，以及独立创建并持续维护的个人开源项目。",
+    projects: "05 / 项目经历", projectsLead: "简历中的科研、开源、系统与跨学科项目。",
+    openSource: "04 / 开源工作", openSourceLead: "社区代码贡献，以及独立创建并持续维护的个人开源项目。",
     communityContributions: "社区贡献", independentProject: "个人开源项目",
     honors: "06 / 荣誉与奖项", honorsLead: "竞赛奖项、开源荣誉、校级荣誉与奖学金。",
     connect: "保持联系", footer: "构建安全、\n高效的系统。", resume: "简历可按需提供。", top: "回到顶部 ↑",
@@ -117,7 +117,7 @@ export default function Home() {
     <main id="top">
       <nav className="nav shell" aria-label={lang === "en" ? "Primary navigation" : "主导航"}>
         <a className="brand" href="#top" aria-label={lang === "en" ? "Ningyue Zhang home" : "张宁岳首页"}>ZNY<span>.</span></a>
-        <div className="navLinks"><a href="#research">Research</a><a href="#publication">Publication</a><a href="#experience">Experience</a><a href="#projects">Projects</a></div>
+        <div className="navLinks"><a href="#research">Research</a><a href="#publication">Publication</a><a href="#experience">Experience</a><a href="#open-source">Open Source</a><a href="#projects">Projects</a></div>
         <div className="navRight"><div className="langToggle" role="group" aria-label="Language"><button className={lang === "en" ? "active" : ""} onClick={() => setLanguage("en")} aria-pressed={lang === "en"}>EN</button><i /><button className={lang === "zh" ? "active" : ""} onClick={() => setLanguage("zh")} aria-pressed={lang === "zh"}>中文</button></div><a className="navContact" href="mailto:zny666@sjtu.edu.cn">{t.contact}</a></div>
       </nav>
 
@@ -129,9 +129,9 @@ export default function Home() {
 
       <section className="experience shell section" id="experience"><div className="sectionTop"><div className="sectionLabel">{t.experience}</div><p>{t.experienceLead}</p></div><div className="timeline">{experience.map(item => <article key={item.period + item.org.en}><time>{item.period}</time><div><h3>{item.org[lang]}</h3><h4>{item.role[lang]}</h4><p>{item.note[lang]}</p><div className="tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></article>)}</div></section>
 
-      <section className="projects shell section" id="projects"><div className="sectionTop"><div className="sectionLabel">{t.projects}</div><p>{t.projectsLead}</p></div><div className="projectList">{projects.map(project => <article key={project.period + project.title.en}><time>{project.period}</time><div><div className="projectHeading"><h3>{project.title[lang]}</h3><span>{project.role[lang]}</span></div><p>{project.text[lang]}</p><p className="projectMeta">{project.tech}</p></div></article>)}</div></section>
-
       <section className="contributions shell section" id="open-source"><div className="sectionTop"><div className="sectionLabel">{t.openSource}</div><p>{t.openSourceLead}</p></div><p className="contributionGroupLabel">{t.communityContributions}</p><div className="contributionGrid">{contributions.map(item => item.facts ? <Fragment key={item.community}><p className="personalProjectLabel">{t.independentProject}</p><article className="featuredContribution"><h3><a href={item.url} target="_blank" rel="noreferrer">{item.community} ↗</a></h3><div className="contributionFacts">{item.facts.map(fact => <p className="contributionFact" key={fact.metric}><strong>{fact.metric}</strong><span>{fact.label[lang]}</span></p>)}</div><p className="contributionText">{item.text[lang]}</p></article></Fragment> : <article key={item.community}><h3>{item.community}</h3><p className="contributionMetric"><strong>{item.metric}</strong><span>{item.label?.[lang]}</span></p><p className="contributionText">{item.text[lang]}</p></article>)}</div></section>
+
+      <section className="projects shell section" id="projects"><div className="sectionTop"><div className="sectionLabel">{t.projects}</div><p>{t.projectsLead}</p></div><div className="projectList">{projects.map(project => <article key={project.period + project.title.en}><time>{project.period}</time><div><div className="projectHeading"><h3>{project.title[lang]}</h3><span>{project.role[lang]}</span></div><p>{project.text[lang]}</p><p className="projectMeta">{project.tech}</p></div></article>)}</div></section>
 
       <section className="awards shell section"><div className="sectionTop"><div className="sectionLabel">{t.honors}</div><p>{t.honorsLead}</p></div><div className="awardList">{honors.map(item => <p key={item.year + item.title.en}><b>{item.year}</b><span>{item.title[lang]}</span></p>)}</div><p className="skillsLine"><b>Skills</b><span>C / C++ · Python · Verilog · RISC-V Assembly · Vivado · FPGA · Embedded Systems · CET-6 570</span></p></section>
 
